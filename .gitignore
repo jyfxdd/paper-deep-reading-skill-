@@ -1,0 +1,5 @@
+# QoderWork Skill - Paper Deep Reading
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
