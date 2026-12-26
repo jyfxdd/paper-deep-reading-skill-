@@ -3,7 +3,7 @@ name: paper-deep-reading
 description: |
   Trace model architecture, tokens, hidden features and tensor shapes. Save Markdown and key figures. Deeply read and dissect a single academic paper from surface to core — extracting problem framing, method anatomy, experiment audit, critical evaluation, and reusable insights. Adapts output to the reader's expertise level (beginner / intermediate / expert). Use when the user says "解读这篇论文", "深度阅读", "帮我读懂这篇 paper", "paper deep read", or wants a thorough understanding of one specific paper (not a literature survey of many papers). Distinguishes from academic-researcher (multi-paper review) and research-lit (paper search) by going vertical on ONE paper.
 license: MIT
-version: 2.0.0
+version: 2.0.1
 ---
 
 # Paper Deep Reading

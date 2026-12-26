@@ -25,6 +25,13 @@ class Reading(unittest.TestCase):
     def test_invalid(self):
         for v in ('0,0,0,1','0,0,2,2','1,1,0,0','a'):
             with self.assertRaises(ValueError):figures.rectangle(v)
+    def test_urls_and_local_paths(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'test.md'
+            for url,bad in [('https://example.org/paper',False),('http://example.org',False),
+                            ('E:/private/paper.pdf',True),(r'D:\private\file',True)]:
+                p.write_text('覆盖 证据 局限 缺图 [link]('+url+')',encoding='utf8')
+                self.assertEqual(bool(list(check.check(p))),bad)
     def test_broken(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/'report.md'
