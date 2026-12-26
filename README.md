@@ -1,93 +1,32 @@
-# Paper Deep Reading
+# Paper Deep Reading · 2.0
 
-A QoderWork Skill for deeply dissecting a single academic paper — from surface to core.
+跟一个输入样本走完整篇论文。每条箭头都能回答“传了什么、张量多大、这一步改了什么、下一层如何使用它”。
 
-## What It Does
+[看一个可手算的例子](examples/README.md) · [模型架构阅读法](references/architecture.md) · [精读输出规范](references/report.md) · [版本变更](CHANGELOG.md)
 
-This skill transforms a single academic paper into a structured deep reading report. It's not a summary — it's designed to make you understand the paper as if you had spent a week studying it, in one session.
+## 安装
 
-### Key Features
+将整个仓库放到支持 SKILL.md 的 Agent 的技能目录，目录名用 paper-deep-reading。已安装旧版时先保留本地修改，再同步整个目录。以下为 Codex 的首次安装示例，QoderWork 可通过 GitHub 导入同一地址。
 
-- **Three-pass reading**: X-Ray (skeleton) → Surgery (method & experiments) → Audit (critical evaluation)
-- **Reader level adaptation**: Asks your expertise level (beginner / intermediate / expert) and adjusts terminology, language, and depth accordingly
-- **Beginner mode**: Chinese-first output with term annotations, analogies, and plain-language explanations for every technical concept
-- **Experiment audit**: Detailed analysis of training data, baselines, benchmarks, ablation studies, and experimental validity controls
-- **Golden insights**: Surfaces 1-2 non-obvious findings that a casual reader would miss
-- **PDF tool detection**: Automatically detects available PDF reading tools (pdftotext, Python libraries, or built-in Read tool) with graceful degradation
-- **Coverage declaration**: Mandatory transparency about what was actually read vs. inferred
+~~~sh
+git clone https://github.com/jyfxdd/paper-deep-reading-skill-.git ~/.codex/skills/paper-deep-reading
+cd ~/.codex/skills/paper-deep-reading
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+~~~
 
-## Installation
+在新会话中提供 PDF、论文链接或文本。示例请求如下。
 
-### QoderWork (Recommended)
+> 用 paper-deep-reading 精读这篇论文。先解释一张图里有几个 token，再跟一个位置走到输出。把原图、资源开销和消融证据保存在 Markdown 里。
 
-1. Open QoderWork
-2. Go to Settings → Skills
-3. Click "Install from GitHub"
-4. Enter this repository URL: `https://github.com/YOUR_USERNAME/paper-deep-reading`
+Agent 负责语义分析、边界确认和写作。脚本负责 PDF 候选、局部渲染和静态校验。默认交付 papers/<id>/README.md 与 figures/，可以指定其他目录。覆盖不足时明确列出缺失部分。仅有摘要不作全文结论。保留初学、进阶、专家三档及速读选项。公式采用 LaTeX。
 
-### Manual Installation
+## 参考项目与依赖
 
-1. Download or clone this repository
-2. Copy the `SKILL.md` file to `~/.qoderworkcn/skills/paper-deep-reading/SKILL.md`
-3. Restart QoderWork
-
-## Usage
-
-Once installed, simply say:
-
-- "深度解读这篇论文" + provide a PDF path or arXiv link
-- "帮我读懂这篇 paper"
-- "paper deep read" + provide the paper
-
-The skill will:
-1. Detect your PDF reading capability (Step 0)
-2. Ask your reader level (Step 1)
-3. Extract the paper text
-4. Generate a structured deep reading report
-
-### Reader Levels
-
-| Level | Description | Output Style |
-|-------|-------------|--------------|
-| 小白 (Beginner) | Knows basic DL (CNN, RNN, Transformer) | Chinese-first, every term annotated with analogy |
-| 有一定基础 (Intermediate) | Familiar with main direction | Professional but cross-domain terms explained |
-| 大师 (Expert) | Very familiar with the field | Concise, no annotations |
-
-## Report Structure
-
-### Tier 1: Concise Report (default)
-~500-800 words. Quick value extraction.
-
-### Tier 2: Full Report (on request)
-Complete deep reading with all 3 passes in full detail.
-
-Both tiers include:
-- One-sentence thesis
-- Audited contribution list
-- Experiment audit (training data, baselines, benchmarks, results, ablations)
-- Claim survival test
-- Golden insights
-- Connection to your research (if context available)
-
-## How It Differs from Other Skills
-
-| Skill | Purpose |
-|-------|---------|
-| **paper-deep-reading** (this) | Vertical deep dive into ONE paper |
-| academic-researcher | Multi-paper literature review |
-| research-lit | Paper search and discovery |
-
-## Version History
-
-- **v1.3.0** — Added reader level detection (beginner/intermediate/expert), Chinese-first language mode, term annotation system, enhanced experiment audit (7 subsections)
-- **v1.2.0** — Added Step 0 PDF tool detection, degradation strategy
-- **v1.1.0** — Added golden insights, tiered output, research connection
-- **v1.0.0** — Initial release with three-pass reading framework
+- [PDFFigures 2](https://github.com/allenai/pdffigures2/tree/3d7ad46753d4a315cccd1c2bcab398380e88c534)（Apache-2.0）启发了图注候选与页面区域分开确认的流程。这里使用独立实现，未移植其 Scala 检测器。
+- [pdfplumber](https://github.com/jsvine/pdfplumber)（MIT）可作为文本与坐标复核工具。主脚本使用 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) 渲染矢量图文并通过 [Pillow](https://github.com/python-pillow/Pillow) 输出 PNG。两者由用户环境安装，项目不再分发其二进制文件。分发环境时保留各包及 PDFium 随附的许可证。
+- [ChatPaper](https://github.com/kaixindelele/ChatPaper) 用于对照分段阅读方式。此处采用单篇阅读与本地脚本，未引入外部 API、源码或素材。
 
 ## License
 
-MIT
-
-## Contributing
-
-Issues and PRs welcome. This skill is part of the QoderWork Skills ecosystem for the Tianchi "QoderWork Global University AI Hackathon: Skills Creative Online Competition" (Track 5: Academic Paper Deep Reading).
+MIT · [LICENSE](LICENSE)
