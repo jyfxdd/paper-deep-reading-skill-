@@ -1,4 +1,4 @@
-# Paper Deep Reading · 2.0
+# Paper Deep Reading · 2.1
 
 跟一个输入样本走完整篇论文。每条箭头都能回答“传了什么、张量多大、这一步改了什么、下一层如何使用它”。
 
@@ -20,6 +20,10 @@ python -m unittest discover -s tests
 > 用 paper-deep-reading 精读这篇论文。先解释一张图里有几个 token，再跟一个位置走到输出。把原图、资源开销和消融证据保存在 Markdown 里。
 
 Agent 负责语义分析、边界确认和写作。脚本负责 PDF 候选、局部渲染和静态校验。默认交付 papers/<id>/README.md 与 figures/，可以指定其他目录。覆盖不足时明确列出缺失部分。仅有摘要不作全文结论。保留初学、进阶、专家三档及速读选项。公式采用 LaTeX。
+
+## 交付前检查
+
+在 Skill 目录运行 `python scripts/check.py papers/example/README.md`，可追加多个报告路径。行内图片使用报告目录下的相对路径，含空格时可写成 `figures/method%201.png`。检查器不会下载图片。请另行对照同一版本的原文，核实图例、指标条件和页码。示例中还演算了为什么屏蔽一个键后仍可能存在间接信息路径。
 
 ## 参考项目与依赖
 

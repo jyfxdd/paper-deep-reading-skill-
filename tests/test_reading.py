@@ -32,6 +32,48 @@ class Reading(unittest.TestCase):
                             ('E:/private/paper.pdf',True),(r'D:\private\file',True)]:
                 p.write_text('覆盖 证据 局限 缺图 [link]('+url+')',encoding='utf8')
                 self.assertEqual(bool(list(check.check(p))),bad)
+    def test_encoded_image(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            (root/'figures').mkdir()
+            Image.new('RGB',(8,8)).save(root/'figures'/'图 1.png')
+            p=root/'report.md'
+            p.write_text('覆盖 证据 局限 ![图](figures/%E5%9B%BE%201.png#view)',encoding='utf8')
+            self.assertEqual(list(check.check(p)),[])
+
+    def test_image_boundary(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            folder=root/'report'
+            folder.mkdir()
+            Image.new('RGB',(8,8)).save(root/'out.png')
+            for link in ('../out.png', '%2e%2e%2fout.png', '..%5Cout.png',
+                         'https://example.org/img.png', '//example.org/img.png',
+                         '%5C%5Cserver/share.png', 'file:///out.png', 'bad%00.png',
+                         (root/'out.png').as_posix()):
+                with self.subTest(link=link):
+                    self.assertTrue(check.image_issue(folder,link))
+
+    def test_invalid_raster(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            p=root/'image.png'
+            im=Image.new('RGB',(8,8))
+            im.save(p)
+            p.write_bytes(p.read_bytes()[:45])
+            self.assertTrue(check.image_issue(root,p.name))
+            im.save(p,format='JPEG')
+            self.assertTrue(check.image_issue(root,p.name))
+            im.save(root/'ok.jpg')
+            self.assertIsNone(check.image_issue(root,'ok.jpg'))
+
+    def test_missing_image_markup(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'report.md'
+            for markup in ('![unfinished', '![图]()'):
+                p.write_text('覆盖 证据 局限 '+markup,encoding='utf8')
+                self.assertEqual(len(list(check.check(p))),1)
+
     def test_broken(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/'report.md'

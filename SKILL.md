@@ -3,7 +3,7 @@ name: paper-deep-reading
 description: |
   Trace model architecture, tokens, hidden features and tensor shapes. Save Markdown and key figures. Deeply read and dissect a single academic paper from surface to core — extracting problem framing, method anatomy, experiment audit, critical evaluation, and reusable insights. Adapts output to the reader's expertise level (beginner / intermediate / expert). Use when the user says "解读这篇论文", "深度阅读", "帮我读懂这篇 paper", "paper deep read", or wants a thorough understanding of one specific paper (not a literature survey of many papers). Distinguishes from academic-researcher (multi-paper review) and research-lit (paper search) by going vertical on ONE paper.
 license: MIT
-version: 2.0.1
+version: 2.1.0
 ---
 
 # Paper Deep Reading
@@ -25,6 +25,8 @@ Read [the delivery guide](references/report.md) before writing. For model papers
 - NOT for literature surveys across many papers — use academic-researcher or research-lit for that
 
 ## Input & Source Resolution
+
+Confirm the title, authors and stable identifier against the paper itself. Keep any requested version suffix when resolving PDF and HTML. Record the edition actually inspected. Check fallback sources against that edition before reusing page numbers, tables or results. A shared acronym or similar filename alone cannot establish identity.
 
 Accept any of: local PDF path, arXiv URL, or pasted text. Try sources in this order — fall through to the next on failure:
 
@@ -99,7 +101,7 @@ question and use the stated level directly.
 
 If no PDF tool is available on the system, do NOT give up — fall through this chain:
 
-1. **Try arXiv HTML**: `https://arxiv.org/html/<ID>v1` — many recent papers have full-text HTML
+1. **Try arXiv HTML**: `https://arxiv.org/html/<versioned-ID>` — many recent papers have full-text HTML
 2. **Try WebFetch on the arXiv abstract page** — gets at least abstract + metadata
 3. **Try WebSearch for technical blog summaries** of the paper — CSDN, Medium, 53AI etc. often have detailed analyses
 4. **Try WebFetch on those blog URLs** to extract detailed technical content
@@ -411,31 +413,13 @@ Identify the weakest points:
 - 最接近的竞争方法是什么？这个论文和它有什么不同？
 - 这篇论文会催生什么后续工作？ (Predict 2-3 likely next papers)
 
-### 3.5 Reusable Insights（可复用的洞察）
+### 3.5 Evidence boundaries（证据边界）
 
-Extract what the reader can take away and reuse, even if they never work on this exact problem:
+For each central result, identify the comparison rows, metric, units, split and conditions. If several factors change together, state which attribution remains unresolved. Keep figures, legends and numeric claims tied to the same edition. Separate the authors' interpretation from calculations and remaining uncertainty.
 
-- **技术** — a method or trick that transfers (e.g., "§3.2 的门控机制可以应用到任何多模态融合场景")
-- **陷阱** — a mistake the paper reveals or avoids (e.g., "朴素拼接多模态信息在有噪声时会退化 — 一定要加门控")
-- **实验设计** — an experimental setup worth copying
-- **开放问题** — a direction the paper surfaces but does not pursue
+### 3.6 What does a close reading reveal?（细读发现）
 
-### 3.6 Golden Insights（黄金洞察）
-
-This is the section that separates a "deep reading" from a "structured summary." Force yourself to surface 1-2 findings that are **non-obvious** — things a reader would NOT get from skimming the abstract or introduction.
-
-A golden insight is NOT:
-- A restatement of the paper's claimed contributions
-- A summary of the method
-- Generic praise or criticism
-
-A golden insight IS:
-- A hidden connection the paper does not explicitly state (e.g., "层跳过设计本质上是从完整模型到自身的知识蒸馏，但没有教师模型")
-- A contradiction or tension within the paper (e.g., "论文声称数据高效，但 2.3 万条社区数据实际上比典型实验室数据更多样化 — 驱动性能的是多样性而非数量")
-- A transferable principle that the paper demonstrates but does not articulate (e.g., "异步推理有效是因为机器人动作有时间惯性 — 这个原理适用于任何具有平滑动态的序列决策任务")
-- A strategic observation about the field (e.g., "这篇论文的真正贡献是证明 VLA 性能下限可以通过数据质量而非模型规模来提升 — scaling law 叙事是不完整的")
-
-Write each insight as a short paragraph (2-4 sentences) with a bold headline. Quality over quantity — one genuinely surprising insight beats three obvious ones.
+Choose up to two findings supported by a figure, formula, table or public implementation. Explain what a reader might miss and why the distinction matters. For example, a mask can change which inputs affect a prediction while leaving every tensor shape unchanged. Verify the actual dependency in the paper before making this claim. Omit unsupported generalizations, personal applications and proposed experiments.
 
 ---
 
