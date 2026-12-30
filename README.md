@@ -1,8 +1,10 @@
-# Paper Deep Reading · 2.1
+# Paper Deep Reading · 2.2
 
-跟一个输入样本走完整篇论文。每条箭头都能回答“传了什么、张量多大、这一步改了什么、下一层如何使用它”。
+先看一次预测从输入到输出怎么走，再沿着原图核对关键模块。默认讲义把训练、对照与局限放在主线之后，按需展开工程和复现细节。
 
-[看一个可手算的例子](examples/README.md) · [模型架构阅读法](references/architecture.md) · [精读输出规范](references/report.md) · [版本变更](CHANGELOG.md)
+**例如，模型能预测未来，推理时它已经知道什么？** 追查每个输入是在现场测得、从历史估计，还是由外部提前给定。再看新信息何时真正改变输出。[读一遍 20 毫秒的更新示例](examples/online.md)。
+
+[手算 token 与注意力](examples/README.md) · [模型架构阅读法](references/architecture.md) · [精读输出规范](references/report.md) · [完整审计](references/audit.md) · [版本变更](CHANGELOG.md)
 
 ## 安装
 
@@ -17,7 +19,7 @@ python -m unittest discover -s tests
 
 在新会话中提供 PDF、论文链接或文本。示例请求如下。
 
-> 用 paper-deep-reading 精读这篇论文。先解释一张图里有几个 token，再跟一个位置走到输出。把原图、资源开销和消融证据保存在 Markdown 里。
+> 用 paper-deep-reading 讲这篇论文。沿一条样本讲清谁输入了什么、新模块改了哪一步、去掉后结果差多少。把原图和一轮手算放在 Markdown 里。
 
 Agent 负责语义分析、边界确认和写作。脚本负责 PDF 候选、局部渲染和静态校验。默认交付 papers/<id>/README.md 与 figures/，可以指定其他目录。覆盖不足时明确列出缺失部分。仅有摘要不作全文结论。保留初学、进阶、专家三档及速读选项。公式采用 LaTeX。
 

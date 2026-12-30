@@ -7,7 +7,10 @@ from PIL import Image
 
 class Reading(unittest.TestCase):
     def test_example(self):
-        self.assertEqual(list(check.check(root/'examples/README.md')),[])
+        for name in ('README.md', 'online.md'):
+            example=root/'examples'/name
+            with self.subTest(example=example.name):
+                self.assertEqual(list(check.check(example)),[])
     def test_caption(self):
         self.assertEqual(len(figures.captions("Figure 2: data\nFig. 4. View\n表 1：结果\nTable II. Time")),4)
     def test_crop(self):
